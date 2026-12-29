@@ -1,0 +1,46 @@
+networks:
+  nexova_net:
+    driver: bridge
+
+services:
+  uis:
+    build:
+      context: .
+      dockerfile: ./uis/Dockerfile
+    ports:
+      - "3000:3000"
+      - "3001:3001"
+    volumes:
+      - ./uis/talent-pipeline-tracker:/app/website
+      - ./uis/backoffice:/app/backoffice
+      - uis_node_modules_website:/app/website/node_modules
+      - uis_node_modules_backoffice:/app/backoffice/node_modules
+      - uis_next_website:/.next
+      - uis_next_backoffice:/app/backoffice/.next
+    env_file: .env
+    environment:
+      WATCHPACK_POLLING: "true"
+    depends_on:
+      - api
+    networks:
+      - nexova_net
+
+  api:
+    build:
+      context: .
+      dockerfile: ./services/Dockerfile
+      additional_contexts:
+        packages: ./packages
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./services/api:/app/api
+    env_file: .env
+    networks:
+      - nexova_net
+
+volumes:
+  uis_node_modules_website:
+  uis_node_modules_backoffice:
+  uis_next_website:
+  uis_next_backoffice:
