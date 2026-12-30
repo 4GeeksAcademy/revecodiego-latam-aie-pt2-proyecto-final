@@ -5,8 +5,8 @@ networks:
 services:
   uis:
     build:
-      context: .
-      dockerfile: ./uis/Dockerfile
+      context: ./uis
+      dockerfile: Dockerfile
     ports:
       - "3000:3000"
       - "3001:3001"
@@ -15,7 +15,7 @@ services:
       - ./uis/backoffice:/app/backoffice
       - uis_node_modules_website:/app/website/node_modules
       - uis_node_modules_backoffice:/app/backoffice/node_modules
-      - uis_next_website:/.next
+      - uis_next_website:/app/website/.next
       - uis_next_backoffice:/app/backoffice/.next
     env_file: .env
     environment:
@@ -27,8 +27,8 @@ services:
 
   api:
     build:
-      context: .
-      dockerfile: ./services/Dockerfile
+      context: ./services
+      dockerfile: Dockerfile
       additional_contexts:
         packages: ./packages
     ports:
